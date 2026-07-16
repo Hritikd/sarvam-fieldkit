@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldKit · kn-codemix-order-001</title>
+<style>
+:root{--ink:#17211b;--muted:#66736b;--paper:#f5f3eb;--card:#fffdf7;--green:#177245;--red:#b33a3a;--amber:#a56a10}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:56px 24px}header{border-bottom:1px solid #d7d8cf;padding-bottom:30px}
+.eyebrow{color:var(--green);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}h1{font-size:clamp(38px,7vw,72px);line-height:1;margin:12px 0}
+.summary{font-size:20px;max-width:760px;color:var(--muted)}.pill{display:inline-block;background:#def3e6;color:#0c5d36;padding:7px 12px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:26px 0}.metric,.finding,.panel{background:var(--card);border:1px solid #dfe1d8;border-radius:16px;padding:18px}
+.metric span{display:block;color:var(--muted);font-size:13px;text-transform:capitalize}.metric strong{display:block;margin-top:6px;overflow-wrap:anywhere}
+h2{margin-top:48px}.finding{margin:12px 0}.finding.critical{border-left:5px solid var(--red)}.finding.high{border-left:5px solid var(--amber)}.action{font-weight:650}
+blockquote,pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17211b;color:#eff7f1;border-radius:14px;padding:20px}blockquote{font-size:19px;margin:12px 0}code{font-family:ui-monospace,SFMono-Regular,monospace}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:720px){.columns{grid-template-columns:1fr}}
+footer{margin-top:52px;color:var(--muted);font-size:13px}
+</style></head><body><main>
+<header><div class="eyebrow">Sarvam FieldKit · incident evidence</div><h1>kn-codemix-order-001</h1>
+<p class="summary">Kannada-English ecommerce support-call transcription for NammaCart Support</p>
+<span class="pill">customer-impact/critical_term_loss</span></header>
+<section><h2>Request snapshot</h2><div class="grid">
+<div class="metric"><span>model / mode</span><strong>saaras:v3 · codemix</strong></div>
+<div class="metric"><span>language</span><strong>kn-IN</strong></div>
+<div class="metric"><span>HTTP / retryable</span><strong>200 · false</strong></div>
+<div class="metric"><span>request ID</span><strong>demo-request-redacted</strong></div></div></section>
+<section><h2>Measured evidence</h2><div class="grid"><div class='metric'><span>word error rate</span><strong>0.2500</strong></div><div class='metric'><span>character error rate</span><strong>0.3514</strong></div><div class='metric'><span>critical term recall</span><strong>0.3333</strong></div><div class='metric'><span>missing critical terms</span><strong>deliver, 4821</strong></div><div class='metric'><span>numeral recall</span><strong>0.0000</strong></div><div class='metric'><span>missing numerals</span><strong>4821</strong></div><div class='metric'><span>expected script distribution</span><strong>{&quot;Kannada&quot;: 0.303, &quot;Latin&quot;: 0.697}</strong></div><div class='metric'><span>observed script distribution</span><strong>{&quot;Kannada&quot;: 0.4762, &quot;Latin&quot;: 0.5238}</strong></div></div></section>
+<section><h2>What matters</h2><article class='finding critical'><div><strong>CRITICAL</strong> · customer-impact</div><h3>Commercially important terms were lost.</h3><p>Missing critical terms: deliver, 4821.</p><p class='action'>Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact.</p></article><article class='finding critical'><div><strong>CRITICAL</strong> · customer-impact</div><h3>Spoken numeric values were not preserved.</h3><p>Missing numerals: 4821.</p><p class='action'>Test verbatim and transcribe modes; treat phone, amount, OTP, and identifier errors as high-risk.</p></article></section>
+<section><h2>Expected vs observed</h2><div class="columns"><div><h3>Expected</h3><blockquote>ನನ್ನ order ಇನ್ನೂ deliver ಆಗಿಲ್ಲ, order number 4821.</blockquote></div><div><h3>Observed</h3><blockquote>ನನ್ನ order ಇನ್ನೂ ಆಗಿಲ್ಲ, number 421.</blockquote></div></div></section>
+<section><h2>Customer update</h2><div class="panel">We reproduced the Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.</div></section>
+<section><h2>Minimal reproduction</h2><pre><code>curl -X POST https://api.sarvam.ai/speech-to-text \
+  -H &quot;api-subscription-key: $SARVAM_API_KEY&quot; \
+  -F &quot;file=@customer-order-call.wav&quot; \
+  -F &quot;model=saaras:v3&quot; \
+  -F &quot;mode=codemix&quot; \
+  -F &quot;language_code=kn-IN&quot;</code></pre></section>
+<footer>Generated locally. API keys and customer audio are never embedded. One incident is not a benchmark.</footer>
+</main></body></html>

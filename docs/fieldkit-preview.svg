@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Sarvam FieldKit incident report</title>
+  <desc id="desc">A recruiter-facing preview of a Kannada-English transcription diagnosis.</desc>
+  <rect width="1200" height="630" fill="#f5f3eb"/>
+  <rect x="54" y="50" width="1092" height="530" rx="28" fill="#fffdf7" stroke="#dfe1d8" stroke-width="2"/>
+  <text x="94" y="102" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#177245">SARVAM FIELDKIT · INCIDENT EVIDENCE</text>
+  <text x="94" y="168" font-family="Arial, sans-serif" font-size="47" font-weight="800" fill="#17211b">Kannada-English order call</text>
+  <rect x="94" y="196" width="338" height="43" rx="21" fill="#def3e6"/>
+  <text x="115" y="224" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#0c5d36">customer-impact / critical-term-loss</text>
+
+  <rect x="94" y="280" width="300" height="118" rx="18" fill="#f5f3eb"/>
+  <text x="119" y="315" font-family="Arial, sans-serif" font-size="15" fill="#66736b">WORD ERROR RATE</text>
+  <text x="119" y="370" font-family="Arial, sans-serif" font-size="45" font-weight="800" fill="#17211b">0.25</text>
+
+  <rect x="417" y="280" width="300" height="118" rx="18" fill="#f5f3eb"/>
+  <text x="442" y="315" font-family="Arial, sans-serif" font-size="15" fill="#66736b">CRITICAL-TERM RECALL</text>
+  <text x="442" y="370" font-family="Arial, sans-serif" font-size="45" font-weight="800" fill="#b33a3a">33%</text>
+
+  <rect x="740" y="280" width="312" height="118" rx="18" fill="#f5f3eb"/>
+  <text x="765" y="315" font-family="Arial, sans-serif" font-size="15" fill="#66736b">NUMERAL RECALL</text>
+  <text x="765" y="370" font-family="Arial, sans-serif" font-size="45" font-weight="800" fill="#b33a3a">0%</text>
+
+  <rect x="94" y="428" width="958" height="108" rx="18" fill="#17211b"/>
+  <circle cx="128" cy="467" r="9" fill="#e66b61"/>
+  <text x="151" y="474" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffdf7">Lost action: “deliver”</text>
+  <circle cx="128" cy="507" r="9" fill="#e66b61"/>
+  <text x="151" y="514" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#fffdf7">Corrupted order ID: 4821 → 421</text>
+  <text x="823" y="514" font-family="Arial, sans-serif" font-size="14" fill="#b8c5bd">One incident ≠ a benchmark</text>
+</svg>

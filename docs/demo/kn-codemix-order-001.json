@@ -1,0 +1,79 @@
+{
+  "incident": {
+    "incident_id": "kn-codemix-order-001",
+    "occurred_at": "2026-07-16T09:30:00+05:30",
+    "customer": "NammaCart Support",
+    "use_case": "Kannada-English ecommerce support-call transcription",
+    "endpoint": "/speech-to-text",
+    "model": "saaras:v3",
+    "mode": "codemix",
+    "language_code": "kn-IN",
+    "audio_file": "customer-order-call.wav",
+    "audio_seconds": 8.4,
+    "expected_transcript": "ನನ್ನ order ಇನ್ನೂ deliver ಆಗಿಲ್ಲ, order number 4821.",
+    "observed_transcript": "ನನ್ನ order ಇನ್ನೂ ಆಗಿಲ್ಲ, number 421.",
+    "critical_terms": [
+      "order",
+      "deliver",
+      "4821"
+    ],
+    "http_status": 200,
+    "error_code": null,
+    "error_message": null,
+    "request_id": "demo-request-redacted",
+    "latency_ms": 842.0,
+    "detected_language_code": "kn-IN",
+    "language_probability": 0.96,
+    "notes": "Synthetic interview fixture; no customer audio or production data."
+  },
+  "primary_classification": "customer-impact/critical_term_loss",
+  "retryable": false,
+  "metrics": {
+    "word_error_rate": 0.25,
+    "character_error_rate": 0.35135135135135137,
+    "critical_term_recall": 0.3333333333333333,
+    "missing_critical_terms": [
+      "deliver",
+      "4821"
+    ],
+    "numeral_recall": 0.0,
+    "missing_numerals": [
+      "4821"
+    ],
+    "expected_script_distribution": {
+      "Kannada": 0.303,
+      "Latin": 0.697
+    },
+    "observed_script_distribution": {
+      "Kannada": 0.4762,
+      "Latin": 0.5238
+    }
+  },
+  "findings": [
+    {
+      "code": "critical_term_loss",
+      "severity": "critical",
+      "category": "customer-impact",
+      "summary": "Commercially important terms were lost.",
+      "evidence": "Missing critical terms: deliver, 4821.",
+      "next_action": "Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact."
+    },
+    {
+      "code": "numeral_loss",
+      "severity": "critical",
+      "category": "customer-impact",
+      "summary": "Spoken numeric values were not preserved.",
+      "evidence": "Missing numerals: 4821.",
+      "next_action": "Test verbatim and transcribe modes; treat phone, amount, OTP, and identifier errors as high-risk."
+    }
+  ],
+  "reproduction_curl": "curl -X POST https://api.sarvam.ai/speech-to-text \\\n  -H \"api-subscription-key: $SARVAM_API_KEY\" \\\n  -F \"file=@customer-order-call.wav\" \\\n  -F \"model=saaras:v3\" \\\n  -F \"mode=codemix\" \\\n  -F \"language_code=kn-IN\"",
+  "customer_update": "We reproduced the Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.",
+  "engineering_escalation": "Incident: kn-codemix-order-001\nCustomer/use case: NammaCart Support — Kannada-English ecommerce support-call transcription\nRequest: POST /speech-to-text; model=saaras:v3; mode=codemix; language_code=kn-IN; audio_seconds=8.4\nRequest ID / latency: demo-request-redacted / 842.0 ms\nExpected: ನನ್ನ order ಇನ್ನೂ deliver ಆಗಿಲ್ಲ, order number 4821.\nObserved: ನನ್ನ order ಇನ್ನೂ ಆಗಿಲ್ಲ, number 421.\nWER/CER: 0.25 / 0.35135135135135137\nFindings:\n- [critical] critical_term_loss: Missing critical terms: deliver, 4821.\n- [critical] numeral_loss: Missing numerals: 4821.\nReproduction: use the attached sanitized curl and original permitted audio. Please confirm whether the behavior reproduces and return a tracking reference or recommended workaround.",
+  "limitations": [
+    "One incident cannot establish aggregate model quality or language-wide performance.",
+    "WER and CER do not fully capture semantic correctness or customer impact.",
+    "Reference transcripts must be independently reviewed; noisy labels create misleading metrics.",
+    "Pricing and rate-limit values are a dated documentation snapshot; verify the dashboard before commitments."
+  ]
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sarvam-fieldkit"
+version = "0.1.0"
+description = "Turn a failing Sarvam speech request into a reproducible customer and research incident packet."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Hritik Datta" }]
+dependencies = []
+
+[project.scripts]
+fieldkit = "fieldkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
