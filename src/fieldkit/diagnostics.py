@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import re
+import shlex
+
 from typing import Any
 
 from .metrics import (
@@ -223,13 +226,15 @@ def _quality_findings(incident: Incident, metrics: dict[str, Any]) -> list[Findi
 
 
 def _curl(incident: Incident) -> str:
+    # Treat incident content as shell data; only the API-key placeholder expands.
+    audio_basename = re.split(r"[/\\]", incident.audio_file)[-1]
     fields = [
         "curl -X POST https://api.sarvam.ai/speech-to-text",
         '  -H "api-subscription-key: $SARVAM_API_KEY"',
-        f'  -F "file=@{incident.audio_file.split("/")[-1]}"',
-        f'  -F "model={incident.model}"',
-        f'  -F "mode={incident.mode}"',
-        f'  -F "language_code={incident.language_code}"',
+        "  -F " + shlex.quote(f"file=@{audio_basename}"),
+        "  --form-string " + shlex.quote(f"model={incident.model}"),
+        "  --form-string " + shlex.quote(f"mode={incident.mode}"),
+        "  --form-string " + shlex.quote(f"language_code={incident.language_code}"),
     ]
     return " \\\n".join(fields)
 
@@ -242,7 +247,7 @@ def _customer_update(
         f" Request ID: {incident.request_id}." if incident.request_id else ""
     )
     return (
-        f"We reproduced the {incident.use_case} incident and classified it as {classification}. "
+        f"We reviewed the supplied {incident.use_case} incident and classified it as {classification}. "
         f"The most important finding is: {top.summary} {top.evidence}{request_reference} "
         f"Next action: {top.next_action} "
         "This is evidence from one incident, so we are not generalising it to overall model quality."
@@ -266,7 +271,7 @@ def _engineering_escalation(
         f"Observed: {incident.observed_transcript}\n"
         f"WER/CER: {metrics.get('word_error_rate')} / {metrics.get('character_error_rate')}\n"
         f"Findings:\n{finding_lines}\n"
-        "Reproduction: use the attached sanitized curl and original permitted audio. "
+        "Reproduction: use the attached curl template and original permitted audio. "
         "Please confirm whether the behavior reproduces and return a tracking reference or recommended workaround."
     )
 

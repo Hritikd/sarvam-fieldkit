@@ -8,8 +8,9 @@ personal or commercially sensitive information.
 - Keep audio in an ignored `customer-audio/` directory or an approved secure system.
 - Replace names, phone numbers, addresses, account identifiers, and request content unless essential
   to the failure and explicitly permitted.
-- Reports include file basenames and `$SARVAM_API_KEY`, never credential values or copied audio.
-- Review generated reports manually before sharing; free-form transcript fields can still contain PII.
+- Curl templates use audio basenames and the `$SARVAM_API_KEY` placeholder. The client does not copy audio or read credential values into reports.
+- Accepted free-form fields are exported without automatic redaction. A credential pasted into a transcript, note, or error message can therefore appear in a report.
+- Review generated reports manually before sharing; free-form fields can still contain sensitive information.
 - Delete local customer material according to the agreed retention policy.
 
 To report a security problem, contact the repository owner privately rather than opening a public

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
+import re
 from typing import Any
 
 
@@ -39,8 +40,14 @@ class Incident:
         return incident
 
     def validate(self) -> None:
-        if not self.incident_id.strip():
-            raise ValueError("incident_id is required")
+        # This identifier becomes the report filename on every supported platform.
+        if not isinstance(self.incident_id, str) or not re.fullmatch(
+            r"[A-Za-z0-9][A-Za-z0-9_-]{0,99}", self.incident_id
+        ):
+            raise ValueError(
+                "incident_id must be 1-100 letters, digits, underscores or hyphens, "
+                "starting with a letter or digit"
+            )
         if self.mode not in {
             "transcribe",
             "translate",

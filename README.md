@@ -1,28 +1,19 @@
-<div align="center">
-
 # Sarvam FieldKit
 
-**Turn one failing multilingual speech request into evidence that unblocks the customer and briefs research.**
+Diagnose a multilingual speech-transcription failure and produce a customer update, an engineering report, and a reproduction command from the same incident.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-zero-177245)
-![Tests](https://img.shields.io/badge/tests-23%20passing-177245)
-![License](https://img.shields.io/badge/license-MIT-17211B)
-
-</div>
+[![CI](https://github.com/Hritikd/sarvam-fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Hritikd/sarvam-fieldkit/actions/workflows/ci.yml)
 
 ![FieldKit incident report preview showing a Kannada-English transcription failure](docs/fieldkit-preview.svg)
 
-Model API GTM is a translation job. A customer says, “your model dropped my order number.”
-Research needs the request, expected and observed output, impact, and a minimal reproduction.
-The customer needs acknowledgement, a workaround, and a closed loop—not raw model metrics.
+A customer reports that a transcription dropped an order number. Engineering needs the request, expected and observed output, and a way to reproduce it. The customer needs to know what failed and what to try next.
 
 FieldKit produces both from one incident file. It works offline for demos and can call
 [Sarvam Saaras v3](https://docs.sarvam.ai/api-reference/speech-to-text/transcribe) when an API key is available.
 
 > Independent portfolio project. Not an official Sarvam AI product.
 
-## Try it in 60 seconds
+## Try it in a minute
 
 ```bash
 git clone https://github.com/Hritikd/sarvam-fieldkit
@@ -70,7 +61,7 @@ The tool does **not** claim that one sample measures overall model quality.
 
 ```mermaid
 flowchart LR
-    A["Customer incident"] --> B["Sanitized request snapshot"]
+    A["Customer incident"] --> B["Selected request fields"]
     B --> C["Integration + API diagnosis"]
     C --> D["Transcript and business metrics"]
     D --> E["Minimal reproduction"]
@@ -99,13 +90,14 @@ Copy [`examples/kannada-codemix-incident.json`](examples/kannada-codemix-inciden
 uv run fieldkit diagnose path/to/incident.json --output reports
 ```
 
-The incident schema deliberately accepts only known fields so accidental secrets do not silently
-flow into reports. Keep customer audio outside the repository.
+The incident schema rejects unknown fields and restricts report identifiers to safe filenames.
+It does not redact the contents of accepted fields: transcripts, notes, and error messages can
+still contain sensitive data. Review every report before sharing. Keep customer audio outside
+the repository. Offline diagnosis analyzes supplied evidence; it does not replay the API request.
 
 ## Call Saaras v3 live
 
-Sarvam gives new accounts free credits. Create an API key in its dashboard and keep it in the
-environment—not in source code:
+Live calls require a Sarvam API key and may incur charges. Keep the key in the environment:
 
 ```bash
 export SARVAM_API_KEY="..."
@@ -150,12 +142,12 @@ dashboard before making a commitment.
 
 ## What the report contains
 
-- A sanitized endpoint, model, mode, language, duration, status, and request-ID snapshot
+- Selected endpoint, model, mode, language, duration, status, and request-ID fields
 - Expected and observed transcripts
 - WER, CER, critical-term recall, numeral recall, and script distribution
-- Ranked findings with evidence and next actions
+- Findings with evidence and next actions
 - A copy-pasteable curl reproduction using `$SARVAM_API_KEY`
-- A customer-safe status update
+- A draft customer status update to review before sharing
 - A research/engineering escalation
 - Explicit limitations to prevent overclaiming
 - Markdown, JSON, and dependency-free standalone HTML outputs
@@ -170,7 +162,7 @@ uv run python -m compileall -q src tests
 
 The test suite covers Unicode metrics, customer-impact classification, auth/quota/rate-limit
 separation, per-request billing rounding, plan thresholds, multipart encoding, retry behavior,
-schema rejection, and report generation. No test calls a live API.
+schema rejection, report path traversal, shell quoting, and report generation. No test calls a live API.
 
 ## Read the source in this order
 
@@ -184,7 +176,7 @@ schema rejection, and report generation. No test calls a live API.
 | 6 | [`report.py`](src/fieldkit/report.py) | Translating one diagnosis for two audiences |
 | 7 | [`INTERVIEW_PREP.md`](docs/INTERVIEW_PREP.md) | Technical GTM explanation and practice drills |
 
-## Honest limitations
+## Limitations
 
 - It diagnoses individual labelled incidents; it is not a multilingual benchmark suite.
 - WER/CER miss semantic and acoustic nuance, so human review remains necessary.
@@ -193,6 +185,12 @@ schema rejection, and report generation. No test calls a live API.
 - The included Kannada-English incident is synthetic and has no real customer or production audio.
 - Competitive-provider comparison is intentionally excluded; the project is about operating a
   customer feedback loop, not publishing a leaderboard from an inadequate dataset.
+
+## Next experiment
+
+Use a consented set of labelled utterances to check whether critical-term and numeral alerts agree
+with a human reviewer. Track false alarms and missed harmful errors by language before expanding
+the diagnostic rules. The included synthetic incident proves the workflow, not general accuracy.
 
 ## License
 

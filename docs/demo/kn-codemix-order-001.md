@@ -57,15 +57,15 @@
 ```bash
 curl -X POST https://api.sarvam.ai/speech-to-text \
   -H "api-subscription-key: $SARVAM_API_KEY" \
-  -F "file=@customer-order-call.wav" \
-  -F "model=saaras:v3" \
-  -F "mode=codemix" \
-  -F "language_code=kn-IN"
+  -F file=@customer-order-call.wav \
+  --form-string model=saaras:v3 \
+  --form-string mode=codemix \
+  --form-string language_code=kn-IN
 ```
 
 ## Customer update
 
-We reproduced the Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.
+We reviewed the supplied Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.
 
 ## Research / engineering escalation
 
@@ -80,7 +80,7 @@ WER/CER: 0.25 / 0.35135135135135137
 Findings:
 - [critical] critical_term_loss: Missing critical terms: deliver, 4821.
 - [critical] numeral_loss: Missing numerals: 4821.
-Reproduction: use the attached sanitized curl and original permitted audio. Please confirm whether the behavior reproduces and return a tracking reference or recommended workaround.
+Reproduction: use the attached curl template and original permitted audio. Please confirm whether the behavior reproduces and return a tracking reference or recommended workaround.
 ```
 
 ## Evidence limits

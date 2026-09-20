@@ -145,11 +145,12 @@ footer{{margin-top:52px;color:var(--muted);font-size:13px}}
 <section><h2>Expected vs observed</h2><div class="columns"><div><h3>Expected</h3><blockquote>{html.escape(incident.expected_transcript or "Not supplied")}</blockquote></div><div><h3>Observed</h3><blockquote>{html.escape(incident.observed_transcript or "No transcript returned")}</blockquote></div></div></section>
 <section><h2>Customer update</h2><div class="panel">{html.escape(diagnosis.customer_update)}</div></section>
 <section><h2>Minimal reproduction</h2><pre><code>{html.escape(diagnosis.reproduction_curl)}</code></pre></section>
-<footer>Generated locally. API keys and customer audio are never embedded. One incident is not a benchmark.</footer>
+<footer>Generated locally. Review transcript and incident fields for sensitive content before sharing. One incident is not a benchmark.</footer>
 </main></body></html>"""
 
 
 def write_reports(diagnosis: Diagnosis, output_dir: str | Path) -> dict[str, Path]:
+    diagnosis.incident.validate()
     directory = Path(output_dir)
     directory.mkdir(parents=True, exist_ok=True)
     stem = diagnosis.incident.incident_id

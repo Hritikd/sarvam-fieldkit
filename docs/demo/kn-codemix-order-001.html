@@ -25,12 +25,12 @@ footer{margin-top:52px;color:var(--muted);font-size:13px}
 <section><h2>Measured evidence</h2><div class="grid"><div class='metric'><span>word error rate</span><strong>0.2500</strong></div><div class='metric'><span>character error rate</span><strong>0.3514</strong></div><div class='metric'><span>critical term recall</span><strong>0.3333</strong></div><div class='metric'><span>missing critical terms</span><strong>deliver, 4821</strong></div><div class='metric'><span>numeral recall</span><strong>0.0000</strong></div><div class='metric'><span>missing numerals</span><strong>4821</strong></div><div class='metric'><span>expected script distribution</span><strong>{&quot;Kannada&quot;: 0.303, &quot;Latin&quot;: 0.697}</strong></div><div class='metric'><span>observed script distribution</span><strong>{&quot;Kannada&quot;: 0.4762, &quot;Latin&quot;: 0.5238}</strong></div></div></section>
 <section><h2>What matters</h2><article class='finding critical'><div><strong>CRITICAL</strong> · customer-impact</div><h3>Commercially important terms were lost.</h3><p>Missing critical terms: deliver, 4821.</p><p class='action'>Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact.</p></article><article class='finding critical'><div><strong>CRITICAL</strong> · customer-impact</div><h3>Spoken numeric values were not preserved.</h3><p>Missing numerals: 4821.</p><p class='action'>Test verbatim and transcribe modes; treat phone, amount, OTP, and identifier errors as high-risk.</p></article></section>
 <section><h2>Expected vs observed</h2><div class="columns"><div><h3>Expected</h3><blockquote>ನನ್ನ order ಇನ್ನೂ deliver ಆಗಿಲ್ಲ, order number 4821.</blockquote></div><div><h3>Observed</h3><blockquote>ನನ್ನ order ಇನ್ನೂ ಆಗಿಲ್ಲ, number 421.</blockquote></div></div></section>
-<section><h2>Customer update</h2><div class="panel">We reproduced the Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.</div></section>
+<section><h2>Customer update</h2><div class="panel">We reviewed the supplied Kannada-English ecommerce support-call transcription incident and classified it as customer-impact/critical_term_loss. The most important finding is: Commercially important terms were lost. Missing critical terms: deliver, 4821. Request ID: demo-request-redacted. Next action: Do not judge only by aggregate WER; reproduce and escalate the term-level deletion with customer impact. This is evidence from one incident, so we are not generalising it to overall model quality.</div></section>
 <section><h2>Minimal reproduction</h2><pre><code>curl -X POST https://api.sarvam.ai/speech-to-text \
   -H &quot;api-subscription-key: $SARVAM_API_KEY&quot; \
-  -F &quot;file=@customer-order-call.wav&quot; \
-  -F &quot;model=saaras:v3&quot; \
-  -F &quot;mode=codemix&quot; \
-  -F &quot;language_code=kn-IN&quot;</code></pre></section>
-<footer>Generated locally. API keys and customer audio are never embedded. One incident is not a benchmark.</footer>
+  -F file=@customer-order-call.wav \
+  --form-string model=saaras:v3 \
+  --form-string mode=codemix \
+  --form-string language_code=kn-IN</code></pre></section>
+<footer>Generated locally. Review transcript and incident fields for sensitive content before sharing. One incident is not a benchmark.</footer>
 </main></body></html>
